@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coord Copier</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent !important;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="overlay" id="app" hidden>
+        <section class="panel" aria-labelledby="title">
+            <header class="topbar">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" />
+                            <circle cx="12" cy="12" r="3.3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="eyebrow">MAPPING TOOLKIT <span> / </span> 01</p>
+                        <h1 id="title">Coord Copier</h1>
+                    </div>
+                </div>
+                <button class="icon-button close-button" type="button" data-action="close" aria-label="Close menu">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="m5 5 10 10M15 5 5 15" />
+                    </svg>
+                </button>
+            </header>
+
+            <div class="target-status">
+                <span class="status-dot"></span>
+                <span>LIVE TARGET</span>
+                <span class="status-divider"></span>
+                <span class="status-note">Camera raycast</span>
+                <span class="tracking-indicator">TRACKING</span>
+            </div>
+
+            <section class="coordinates" aria-labelledby="coordinates-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TARGET POSITION</p>
+                        <h2 id="coordinates-title">Coordinates</h2>
+                    </div>
+                    <span class="live-pill"><span></span> LIVE</span>
+                </div>
+                <div class="coordinate-grid">
+                    <div class="coordinate-value"><span>X</span><strong id="coord-x">0.00</strong></div>
+                    <div class="coordinate-value"><span>Y</span><strong id="coord-y">0.00</strong></div>
+                    <div class="coordinate-value"><span>Z</span><strong id="coord-z">0.00</strong></div>
+                    <div class="coordinate-value heading-value"><span>HEADING</span><strong id="coord-h">0.00°</strong></div>
+                </div>
+            </section>
+
+            <section class="formats" aria-labelledby="formats-title">
+                <div class="section-heading formats-heading">
+                    <div>
+                        <p class="eyebrow">READY TO USE</p>
+                        <h2 id="formats-title">Copy format</h2>
+                    </div>
+                    <span class="format-count">07 FORMATS</span>
+                </div>
+                <div class="format-grid">
+                    <button class="format-card" type="button" data-copy="vec3">
+                        <span class="format-top"><span class="format-name">vec3</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="vec3"></code>
+                    </button>
+                    <button class="format-card" type="button" data-copy="vec4">
+                        <span class="format-top"><span class="format-name">vec4</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="vec4"></code>
+                    </button>
+                    <button class="format-card" type="button" data-copy="table">
+                        <span class="format-top"><span class="format-name">Lua table</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="table"></code>
+                    </button>
+                    <button class="format-card" type="button" data-copy="json">
+                        <span class="format-top"><span class="format-name">JSON</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="json"></code>
+                    </button>
+                    <button class="format-card" type="button" data-copy="raw3">
+                        <span class="format-top"><span class="format-name">Raw vec3</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="raw3"></code>
+                    </button>
+                    <button class="format-card" type="button" data-copy="raw4">
+                        <span class="format-top"><span class="format-name">Raw vec4</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="raw4"></code>
+                    </button>
+                    <button class="format-card" type="button" data-copy="heading">
+                        <span class="format-top"><span class="format-name">Heading only</span><span class="copy-icon">↗</span></span>
+                        <code class="preview" data-preview="heading"></code>
+                    </button>
+                </div>
+            </section>
+
+            <button class="zone-button" type="button" data-action="createZone">
+                <span class="zone-icon" aria-hidden="true">+</span>
+                <span class="zone-copy"><strong>Create ox_target box</strong><small>Place a target at these coordinates</small></span>
+                <span class="zone-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <footer class="footer">
+                <span><kbd>ESC</kbd> Close menu <span class="footer-separator">·</span> <kbd>RMB</kbd> Reopen</span>
+                <button class="stop-button" type="button" data-action="stop">Stop tracking <span aria-hidden="true">×</span></button>
+            </footer>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
